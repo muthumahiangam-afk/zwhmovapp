@@ -1,0 +1,170 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.zwarehouse.movements.zwhmovapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.22.0",
+      "toolsId": "25ce8974-eaae-4ca3-922c-a8a5c0c8beff"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zwhui_wh_movements_o4/srvd/sap/zwhui_wh_movements_o4/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "ZWH_MOVEMENT-display": {
+          "semanticObject": "ZWH_MOVEMENT",
+          "action": "display",
+          "title": "{{ZWH_MOVEMENT-display.flpTitle}}",
+          "subTitle": "{{ZWH_MOVEMENT-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.10",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.zwarehouse.movements.zwhmovapp.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZWHC_WH_MOVEMENTSList",
+          "target": "ZWHC_WH_MOVEMENTSList"
+        },
+        {
+          "pattern": "ZWHC_WH_MOVEMENTS({key}):?query:",
+          "name": "ZWHC_WH_MOVEMENTSObjectPage",
+          "target": "ZWHC_WH_MOVEMENTSObjectPage"
+        }
+      ],
+      "targets": {
+        "ZWHC_WH_MOVEMENTSList": {
+          "type": "Component",
+          "id": "ZWHC_WH_MOVEMENTSList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZWHC_WH_MOVEMENTS",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZWHC_WH_MOVEMENTS": {
+                  "detail": {
+                    "route": "ZWHC_WH_MOVEMENTSObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZWHC_WH_MOVEMENTSObjectPage": {
+          "type": "Component",
+          "id": "ZWHC_WH_MOVEMENTSObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZWHC_WH_MOVEMENTS"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}
